@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use swentel\nostr\Nip13\Nip13Helper;
 use swentel\nostr\Event\Event;
@@ -11,9 +12,7 @@ use Mdanter\Ecc\Crypto\Signature\SchnorrSignature;
 
 class Nip13Test extends TestCase
 {
-    /**
-     * @dataProvider difficultyVectorsProvider
-     */
+    #[DataProvider('difficultyVectorsProvider')]
     public function testGetPowDifficulty(string $eventId, int $expectedDifficulty): void
     {
         $this->assertSame($expectedDifficulty, Nip13Helper::getPowDifficulty($eventId));
