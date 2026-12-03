@@ -28,6 +28,16 @@ class Nip04
             $publicKey = $key->convertToHex($publicKey);
         }
 
+        if (\function_exists('secp256k1_ecdh') && \strlen($privateKey) === 64 && \strlen($publicKey) === 64) {
+            $pubkey = \secp256k1_ec_pubkey_parse(hex2bin('02' . $publicKey));
+            if ($pubkey !== false) {
+                $shared = \secp256k1_ecdh($pubkey, hex2bin($privateKey), true);
+                if ($shared !== false) {
+                    return bin2hex($shared);
+                }
+            }
+        }
+
         $ec = new EC('secp256k1');
         $private = $ec->keyFromPrivate($privateKey);
         // Add back the compression prefix (02 or 03)
