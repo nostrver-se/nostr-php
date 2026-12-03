@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use swentel\nostr\Event\Event;
 use swentel\nostr\Relay\Relay;
@@ -71,9 +72,7 @@ class RequestTest extends TestCase
         $this->assertEquals($isAddressable, $event->isAddressable(), 'Unexpected addressable flag');
     }
 
-    /**
-     * @dataProvider eventKindProvider
-     */
+    #[DataProvider('eventKindProvider')]
     public function testEventTypes(int $kind, bool $isRegular, bool $isReplaceable, bool $isEphemeral, bool $isAddressable): void
     {
         $filter = $this->createFilter([$kind]);

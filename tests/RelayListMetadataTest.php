@@ -122,7 +122,6 @@ class RelayListMetadataTest extends TestCase
         $reflection = new \ReflectionClass($relayList);
 
         $relaysProperty = $reflection->getProperty('relays');
-        $relaysProperty->setAccessible(true);
         $relaysProperty->setValue($relayList, $tags);
 
         return $relayList;
@@ -137,7 +136,6 @@ class RelayListMetadataTest extends TestCase
         $reflection = new \ReflectionClass($relayList);
 
         $method = $reflection->getMethod('getKnownRelays');
-        $method->setAccessible(true);
 
         $knownRelays = $method->invoke($relayList);
 
@@ -157,7 +155,6 @@ class RelayListMetadataTest extends TestCase
         $reflection = new \ReflectionClass($relayList);
 
         $relaysProperty = $reflection->getProperty('relays');
-        $relaysProperty->setAccessible(true);
         $relaysProperty->setValue($relayList, []);
 
         $this->assertEmpty($relayList->getRelays());
