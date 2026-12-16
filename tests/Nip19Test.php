@@ -16,9 +16,6 @@ class Nip19Test extends TestCase
         $this->nip19 = new Nip19Helper();
     }
 
-    /**
-     * @test
-     */
     public function testDecodeEncodeNote()
     {
         $note = 'note1g0asggj90s06mmrgckk3sdu2hvkxymtt0pmep9e73zxsnx8kem2qulye77';
@@ -30,9 +27,6 @@ class Nip19Test extends TestCase
         $this->assertStringStartsWith('note', $encoded);
     }
 
-    /**
-     * @test
-     */
     public function testDecodeEncodeNevent()
     {
         $nevent = 'nevent1qqsy87cyyfzhc8ada35vttgcx79tktrzd44hsausjulg3rgfnrmva4qprpmhxue69uhkummnw3ezuum9vfshxarf0qhxgetkqgsqvcu68pkfcyq5y9mz9n9u7sys33835rpnuglc6mtg7j4lv40c7ugdggh4t';
@@ -57,9 +51,6 @@ class Nip19Test extends TestCase
         $this->assertEquals($eventId, $decodedAfterEncode['event_id']);
     }
 
-    /**
-     * @test
-     */
     public function testDecodeEncodeNaddr()
     {
         $event = new Event();
@@ -86,9 +77,6 @@ class Nip19Test extends TestCase
         $this->assertEquals($relays, $decoded['relays']);
     }
 
-    /**
-     * @test
-     */
     public function testDecodeEncodeNprofile()
     {
         $pubkey = '7f3b464b9ff3623630485060c8c3379095c8769bd33beec46c57858a57a49d99';
@@ -108,9 +96,6 @@ class Nip19Test extends TestCase
         $this->assertEquals($relays, $decoded['relays']);
     }
 
-    /**
-     * @test
-     */
     public function testEncodeDecodeNpub()
     {
         $pubkey = '7f3b464b9ff3623630485060c8c3379095c8769bd33beec46c57858a57a49d99';
@@ -120,9 +105,6 @@ class Nip19Test extends TestCase
         $this->assertStringStartsWith('npub', $encoded);
     }
 
-    /**
-     * @test
-     */
     public function testEncodeDecodeNsec()
     {
         $seckey = '7f3b464b9ff3623630485060c8c3379095c8769bd33beec46c57858a57a49d99';
@@ -136,36 +118,24 @@ class Nip19Test extends TestCase
      * Edge Cases - Invalid Input
      */
 
-    /**
-     * @test
-     */
     public function testInvalidBech32String()
     {
         $this->expectException(\RuntimeException::class);
         $this->nip19->decode('invalid-bech32-string');
     }
 
-    /**
-     * @test
-     */
     public function testTooLongBech32String()
     {
         $this->expectException(\RuntimeException::class);
         $this->nip19->decode(str_repeat('a', 91)); // Max length is 90
     }
 
-    /**
-     * @test
-     */
     public function testTooShortBech32String()
     {
         $this->expectException(\RuntimeException::class);
         $this->nip19->decode('abc'); // Min length is 8
     }
 
-    /**
-     * @test
-     */
     public function testInvalidPrefix()
     {
         $this->expectException(\RuntimeException::class);
@@ -173,9 +143,6 @@ class Nip19Test extends TestCase
         $this->nip19->encode($pubkey, 'invalid');
     }
 
-    /**
-     * @test
-     */
     public function testEventWithEmptyRelays()
     {
         $event = new Event();
@@ -192,9 +159,6 @@ class Nip19Test extends TestCase
         $this->assertEquals($eventId, $decoded['event_id']);
     }
 
-    /**
-     * @test
-     */
     public function testNaddrWithSpecialCharactersInDTag()
     {
         $event = new Event();
@@ -213,9 +177,6 @@ class Nip19Test extends TestCase
         $this->assertEquals($dTag, $decoded['identifier']);
     }
 
-    /**
-     * @test
-     */
     public function testEventWithMultipleRelays()
     {
         $event = new Event();
@@ -238,9 +199,6 @@ class Nip19Test extends TestCase
         $this->assertEquals($relays, $decoded['relays']);
     }
 
-    /**
-     * @test
-     */
     public function testEventWithNonStandardKind()
     {
         $event = new Event();
@@ -258,9 +216,6 @@ class Nip19Test extends TestCase
         $this->assertEquals((string) $kind, $decoded['kind']);
     }
 
-    /**
-     * @test
-     */
     public function testMaximumValidInputLengths()
     {
         $event = new Event();
@@ -278,9 +233,6 @@ class Nip19Test extends TestCase
         $this->assertEquals($relays, $decoded['relays']);
     }
 
-    /**
-     * @test
-     */
     public function testMalformedHexStrings()
     {
         $invalidHex = 'not-a-hex-string';
@@ -294,9 +246,6 @@ class Nip19Test extends TestCase
         $this->nip19->decode($invalidHex);
     }
 
-    /**
-     * @test
-     */
     public function testBoundaryKindValues()
     {
         $event = new Event();
@@ -319,9 +268,6 @@ class Nip19Test extends TestCase
         $this->assertEquals('4294967295', $decoded['kind']);
     }
 
-    /**
-     * @test
-     */
     public function testInvalidRelayUrls()
     {
         $event = new Event();

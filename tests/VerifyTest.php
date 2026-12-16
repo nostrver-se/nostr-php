@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use swentel\nostr\Event\Event;
-use swentel\nostr\Message\EventMessage;
 
 class VerifyTest extends TestCase
 {
@@ -30,9 +30,7 @@ class VerifyTest extends TestCase
         $this->assertTrue($event->verify());
     }
 
-    /**
-     * @dataProvider invalidEventsProvider
-     */
+    #[DataProvider('invalidEventsProvider')]
     public function testInvalidEventsValidation(string $json)
     {
         $event = new Event();
