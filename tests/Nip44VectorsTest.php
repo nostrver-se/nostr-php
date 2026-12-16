@@ -57,7 +57,6 @@ class Nip44VectorsTest extends TestCase
         // Create a reflection to access the private method
         $reflectionClass = new \ReflectionClass(Nip44::class);
         $calcPaddedLen = $reflectionClass->getMethod('calcPaddedLen');
-        $calcPaddedLen->setAccessible(true);
 
         foreach ($vectors as $vector) {
             $unpadded = $vector[0];

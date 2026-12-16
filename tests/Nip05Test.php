@@ -22,7 +22,6 @@ class Nip05Test extends TestCase
         // Use reflection to access the private method
         $reflection = new \ReflectionClass($nip05);
         $method = $reflection->getMethod('parseIdentifier');
-        $method->setAccessible(true);
 
         // Test regular identifiers
         $result = $method->invoke($nip05, 'bob@example.com');
@@ -53,7 +52,6 @@ class Nip05Test extends TestCase
         // Use reflection to access the private method
         $reflection = new \ReflectionClass($nip05);
         $method = $reflection->getMethod('parseIdentifier');
-        $method->setAccessible(true);
 
         // Test invalid identifiers
         $this->assertFalse($method->invoke($nip05, 'invalid'));
