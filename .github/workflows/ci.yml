@@ -10,6 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         php-version: ["8.2", "8.3", "8.4", "8.5", "8.6"]
+        variant: [userland, native]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -17,11 +18,18 @@ jobs:
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
         with:
           php-version: ${{ matrix.php-version }}
+          tools: pie
       - name: Install dependencies
         run: composer install --prefer-dist
       - name: Coding standards
         run: php vendor/bin/php-cs-fixer check -v
         env:
           PHP_CS_FIXER_IGNORE_ENV: 1
+      - if: ${{ matrix.variant == 'native' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install libsecp256k1-dev
+          sudo pie install uma/secp256k1-php
+          php --ri secp256k1
       - name: Tests
         run: php vendor/bin/phpunit
