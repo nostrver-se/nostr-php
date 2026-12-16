@@ -4,9 +4,4 @@ maintainers:
 relays:
 - wss://relay.ngit.dev
 - wss://gitnostr.com
-- wss://nostr.sebastix.dev/
-- wss://offchain.pub/
-- wss://nos.lol/
-- wss://nostr.wine/
 - wss://inner.sebastix.social
-- wss://pyramid.fiatjaf.com
