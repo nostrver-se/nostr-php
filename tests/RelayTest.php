@@ -42,7 +42,7 @@ class RelayTest extends TestCase
      */
     public function testConnect()
     {
-        $relay = new Relay('wss://nos.lol');
+        $relay = new Relay('wss://relay.ditto.pub');
         $relay->connect();
         $this->assertTrue($relay->isConnected());
     }
@@ -52,7 +52,7 @@ class RelayTest extends TestCase
      */
     public function testDisconnect()
     {
-        $relay = new Relay('wss://nos.lol');
+        $relay = new Relay('wss://relay.ditto.pub');
         $relay->connect();
         $relay->disconnect();
         $this->assertFalse($relay->isConnected());

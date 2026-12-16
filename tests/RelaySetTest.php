@@ -11,7 +11,7 @@ use swentel\nostr\Sign\Sign;
 
 class RelaySetTest extends TestCase
 {
-    private $actualRelayUrls = ['wss://nos.lol', 'wss://relay.primal.net'];
+    private $actualRelayUrls = ['wss://relay.ditto.pub', 'wss://relay.primal.net'];
 
     /**
      * Tests sending a note to a set of relays.
