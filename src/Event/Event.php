@@ -363,6 +363,21 @@ class Event implements EventInterface
             return false;
         }
 
+        if (\function_exists('secp256k1_schnorrsig_verify')
+            && \strlen($event->pubkey) === 64
+            && \strlen($event->sig) === 128
+        ) {
+            $xonly = \secp256k1_xonly_pubkey_parse(hex2bin($event->pubkey));
+            if ($xonly === false) {
+                return false;
+            }
+            return \secp256k1_schnorrsig_verify(
+                hex2bin($event->sig),
+                hex2bin($event->id),
+                $xonly,
+            );
+        }
+
         return (new SchnorrSignature())->verify($event->pubkey, $event->sig, $event->id);
     }
 

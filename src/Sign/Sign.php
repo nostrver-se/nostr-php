@@ -35,6 +35,17 @@ class Sign
                 $event->setId($id);
             }
 
+            if (\function_exists('secp256k1_schnorrsig_sign32') && \strlen($private_key) === 64) {
+                $keypair = \secp256k1_keypair_create(hex2bin($private_key));
+                if ($keypair !== false) {
+                    $sig = \secp256k1_schnorrsig_sign32(hex2bin($event->getId()), $keypair);
+                    if ($sig !== false) {
+                        $event->setSignature(bin2hex($sig));
+                        return;
+                    }
+                }
+            }
+
             $sign = new SchnorrSignature();
             $signature = $sign->sign($private_key, $event->getId());
             $event->setSignature($signature['signature']);

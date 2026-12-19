@@ -36,6 +36,16 @@ class Nip44
             $publicKey = $key->convertToHex($publicKey);
         }
 
+        if (\function_exists('secp256k1_ecdh') && \strlen($privateKey) === 64 && \strlen($publicKey) === 64) {
+            $pubkey = \secp256k1_ec_pubkey_parse(hex2bin('02' . $publicKey));
+            if ($pubkey !== false) {
+                $shared = \secp256k1_ecdh($pubkey, hex2bin($privateKey), true);
+                if ($shared !== false) {
+                    return hash_hmac('sha256', $shared, 'nip44-v2', true);
+                }
+            }
+        }
+
         $ec = new EC('secp256k1');
         $private = $ec->keyFromPrivate($privateKey);
         $public = $ec->keyFromPublic('02' . $publicKey, 'hex');

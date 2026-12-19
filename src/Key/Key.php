@@ -20,6 +20,13 @@ class Key
      */
     public function generatePrivateKey(): string
     {
+        if (\function_exists('secp256k1_ec_seckey_verify')) {
+            do {
+                $key = random_bytes(32);
+            } while (!secp256k1_ec_seckey_verify($key));
+            return bin2hex($key);
+        }
+
         $ec = new EC('secp256k1');
         $key = $ec->genKeyPair();
         return $key->priv->toString('hex');
@@ -34,6 +41,15 @@ class Key
      */
     public function getPublicKey(string $private_hex): string
     {
+        if (\function_exists('secp256k1_keypair_create') && \strlen($private_hex) === 64) {
+            $keypair = \secp256k1_keypair_create(hex2bin($private_hex));
+            if ($keypair !== false) {
+                $parity = 0;
+                $xonly = \secp256k1_keypair_xonly_pub($keypair, $parity);
+                return bin2hex(\secp256k1_xonly_pubkey_serialize($xonly));
+            }
+        }
+
         $ec = new EC('secp256k1');
         $private_key = $ec->keyFromPrivate($private_hex);
         $public_hex = $private_key->getPublic(true, 'hex');
